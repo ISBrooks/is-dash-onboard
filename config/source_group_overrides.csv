@@ -1,0 +1,11 @@
+source,provider,group
+# Dashboard-owned grouping overrides, layered ON TOP of the sourcing app's
+# read-only dispute_groups.csv (never edit that file). Only your deltas go here.
+# Same columns as dispute_groups.csv: a non-empty "source" OR "provider" cell maps
+# to "group". Rows here win over the base file.
+#
+# Examples (delete the leading # to use one):
+# Merge a vendor's form channel into the vendor's group so it shows as one line.
+# ,Example Vendor Form,Example Vendor
+# Give a provider its own group because it has its own spend line.
+# ,Example Search,Example Search

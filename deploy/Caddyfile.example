@@ -1,0 +1,7 @@
+# Example /etc/caddy/Caddyfile for the dashboard. Replace the address with your own.
+# Caddy gets and renews the HTTPS certificate by itself once the domain's DNS
+# A record points at this server and ports 80 and 443 are open.
+dashboard.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8377
+}

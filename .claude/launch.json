@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "isdash",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "scripts/serve.py"
+      ],
+      "port": 8377
+    },
+    {
+      "name": "isdash-sample",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "scripts/serve_sample.py"
+      ],
+      "port": 8378
+    }
+  ]
+}

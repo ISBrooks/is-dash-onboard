@@ -1,0 +1,25 @@
+# The morning sync, run by is-dash-sync.timer.
+# Install as /etc/systemd/system/is-dash-sync.service
+#
+# TEMPLATE: a fresh equivalent of the original installation's unit, not a copy.
+# See the note in is-dash.service.
+[Unit]
+Description=IS Dashboard (morning sync)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=isdash
+Group=isdash
+WorkingDirectory=/home/isdash/is-dash
+ExecStart=/home/isdash/is-dash/.venv/bin/python scripts/nightly_sync.py
+# a full sync can take a long time on a busy day; stop it only if it truly hangs
+TimeoutStartSec=3h
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/isdash/is-dash/data
+# required: without a private temp folder SQLite fails with "disk I/O error" on
+# large writes, and the whole sync stops at its first step
+PrivateTmp=true

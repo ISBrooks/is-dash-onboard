@@ -1,0 +1,8 @@
+name,channel
+# Made-up stand-in for config/source_channel_overrides.csv, used only by the tests
+# and the sample site: the sample database's in-house source labels are "Generic".
+(no source),Generic
+Upsell,Generic
+Mosquito upsell Campaign,Generic
+Door to Door,Generic
+Inside Sales Renewal,Generic

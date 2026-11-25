@@ -1,0 +1,13 @@
+sheet_name,dashboard_source
+# Spend & ROAS: how a "Lead Source" line on the spend sheet's "<year> CPA" tab
+# maps to the dashboard's source groups (the Sources table's names).
+#   - several groups: separate with |   (e.g. Vendor (NEW)|Vendor (WINBACK))
+#   - (overhead): money that isn't a lead source (fees, payroll, tooling):
+#     counted in the blended total, never given leads/sales of its own
+#   - a sheet name with no row here is matched by name when the spelling is the
+#     same ignoring case/spaces, otherwise it shows as "not matched" on the tab
+#
+# Examples (delete the leading # to use one):
+# Agency Web,Agency
+# Agency Management Fees,(overhead)
+# Facebook,Meta

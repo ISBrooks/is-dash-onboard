@@ -1,0 +1,3 @@
+{
+  "_comment": "Genesys display name -> FieldRoutes employee id(s), for people the two systems spell differently. FR keeps one record per office. Example: \"Avery Stone\": [\"9001\", \"9002\"]"
+}

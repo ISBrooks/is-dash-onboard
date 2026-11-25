@@ -1,0 +1,20 @@
+{
+  "_how": "Which servers Settings -> Software Management checks, and which apps run on each. Empty = only the dashboard's own checks. Format and app keys: the top of src/isadash/software.py. Setup: deploy/SOFTWARE_MGMT.md.",
+  "_example": {
+    "console_url": "https://cloud.digitalocean.com/droplets",
+    "servers": [
+      {
+        "address": "192.0.2.10",
+        "name": "Dashboard server",
+        "note": "this dashboard, the sourcing app and IS Commissions",
+        "apps": [
+          "isdash",
+          "sourcing",
+          "commissions"
+        ]
+      }
+    ]
+  },
+  "console_url": "",
+  "servers": []
+}

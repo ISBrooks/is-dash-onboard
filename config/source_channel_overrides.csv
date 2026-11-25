@@ -1,0 +1,11 @@
+name,channel
+# Dashboard-owned channel corrections, layered ON TOP of the generated
+# source_channels.csv (rebuilt from your sourcing master sheet). Rows here win.
+# "name" is a PestRoutes source label, a provider, or a source group, matched
+# case-insensitively. A trailing * matches every name starting with that text.
+# "channel" is Paid, Organic, Affiliate Marketing or Generic. Anything no file
+# names lands in "Other".
+#
+# Examples (delete the leading # to use one):
+# Example Ads Vendor,Paid
+# Example Partner*,Affiliate Marketing

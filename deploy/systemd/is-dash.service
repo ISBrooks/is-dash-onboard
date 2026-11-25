@@ -1,0 +1,30 @@
+# The dashboard's web service.  Install as /etc/systemd/system/is-dash.service
+#
+# TEMPLATE: written for this onboarding template. The original installation's own
+# unit files were never kept in git, so this is a fresh equivalent, not a copy.
+# Read it, adjust the paths if yours differ, and test it (onboarding/SERVER.md).
+[Unit]
+Description=IS Dashboard (web)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=isdash
+Group=isdash
+WorkingDirectory=/home/isdash/is-dash
+# serves on 127.0.0.1:8377 only; Caddy is the public face
+ExecStart=/home/isdash/is-dash/.venv/bin/python scripts/serve.py
+Restart=on-failure
+RestartSec=3
+
+# sandbox: the app may write only its own data folder. If a feature you use needs
+# to write somewhere else (the commissions engine's folder, for example), add that
+# path to ReadWritePaths here and in is-dash-sync.service.
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/isdash/is-dash/data
+# SQLite needs a writable temp folder for large writes
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+# Runs the morning sync once a day.  Install as /etc/systemd/system/is-dash-sync.timer
+#
+# The time is in the SERVER's time zone (set it with: timedatectl set-timezone ...).
+# Pick a time after your sourcing app's nightly run and before your team starts.
+[Unit]
+Description=IS Dashboard morning sync, daily
+
+[Timer]
+OnCalendar=*-*-* 05:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
